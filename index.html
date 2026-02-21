@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Presença - Festa de [NOME_DA_CRIANCA] ❄️</title>
+    <meta name="description" content="Confirmação de presença para a festa de 4 anos de [NOME_DA_CRIANCA] - Tema Frozen">
+    <meta property="og:title" content="Festa de [NOME_DA_CRIANCA] - [IDADE] Anos! ❄️">
+    <meta property="og:description" content="Confirme sua presença na festa de [NOME_DA_CRIANCA]! Tema Frozen - [DATA_NUMERICA] às 19h">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ice-deep: #1a3a5c;
+            --ice-mid: #2d6a9f;
+            --ice-light: #7ec8e3;
+            --ice-pale: #c5e8f7;
+            --ice-glow: #e8f6fc;
+            --frost-white: #f0f8ff;
+            --snow-white: #ffffff;
+            --crystal-purple: #8b5fbf;
+            --frozen-accent: #a0d2f0;
+            --warm-gold: #d4a843;
+            --text-dark: #1a2a3a;
+            --text-mid: #3a5a7a;
+            --error-red: #c0392b;
+            --success-green: #27ae60;
+            --whatsapp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, #0b1a2e 0%, #1a3a5c 30%, #2d6a9f 60%, #7ec8e3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snowflakes */
+        .snowflakes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute; top: -20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 5px rgba(200, 230, 255, 0.8);
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 1; }
+            25% { transform: translateY(25vh) rotate(90deg) translateX(15px); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); opacity: 0.8; }
+            75% { transform: translateY(75vh) rotate(270deg) translateX(20px); }
+            100% { transform: translateY(105vh) rotate(360deg) translateX(-5px); opacity: 0.3; }
+        }
+
+        /* Aurora */
+        .aurora {
+            position: fixed; top: 0; left: 0; width: 100%; height: 40%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(139, 95, 191, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 10%, rgba(126, 200, 227, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 30%, rgba(160, 210, 240, 0.1) 0%, transparent 55%);
+            pointer-events: none; z-index: 0;
+            animation: auroraShift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraShift {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.7; transform: scale(0.98); }
+        }
+
+        .container {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 580px;
+            padding: 20px 16px 40px;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, rgba(26, 58, 92, 0.9) 0%, rgba(45, 106, 159, 0.85) 50%, rgba(139, 95, 191, 0.7) 100%);
+            border-radius: 20px; padding: 40px 30px 35px;
+            text-align: center; position: relative; overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .banner::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(5%, 3%); }
+        }
+
+        .banner-snowflake-deco {
+            position: absolute; color: rgba(255, 255, 255, 0.08); font-size: 80px; z-index: 0;
+        }
+        .banner-snowflake-deco:nth-child(1) { top: -10px; right: -10px; transform: rotate(15deg); }
+        .banner-snowflake-deco:nth-child(2) { bottom: -15px; left: -5px; font-size: 60px; transform: rotate(-20deg); }
+        .banner-snowflake-deco:nth-child(3) { top: 20px; left: 15px; font-size: 30px; transform: rotate(45deg); }
+
+        .banner-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px; padding: 6px 18px;
+            font-size: 0.8rem; font-weight: 600; color: var(--ice-pale);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 18px; position: relative; z-index: 1;
+        }
+
+        .banner h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.2rem; font-weight: 900; color: var(--snow-white);
+            text-shadow: 0 2px 20px rgba(126, 200, 227, 0.5), 0 0 40px rgba(139, 95, 191, 0.3);
+            line-height: 1.2; margin-bottom: 6px; position: relative; z-index: 1;
+        }
+
+        .banner .age {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem; font-weight: 700; color: var(--warm-gold);
+            text-shadow: 0 1px 10px rgba(212, 168, 67, 0.4);
+            margin-bottom: 20px; position: relative; z-index: 1;
+        }
+
+        .banner .invite-text {
+            font-size: 1.05rem; font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px; position: relative; z-index: 1;
+        }
+
+        .event-details { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+
+        .event-detail-row {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: rgba(255, 255, 255, 0.08); border-radius: 12px;
+            padding: 12px 16px; border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .event-detail-row .icon { font-size: 1.2rem; flex-shrink: 0; }
+
+        .event-detail-row .detail-text {
+            font-size: 0.95rem; font-weight: 700; color: var(--snow-white);
+        }
+
+        .event-detail-row .detail-sub {
+            font-size: 0.8rem; font-weight: 400; color: rgba(255, 255, 255, 0.7);
+        }
+
+        .maps-link {
+            display: inline-flex; align-items: center; gap: 4px;
+            color: var(--ice-pale); font-size: 0.75rem; font-weight: 600;
+            text-decoration: none; margin-top: 5px;
+            padding: 3px 10px; border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .maps-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--snow-white);
+        }
+
+        .parking-notice {
+            font-size: 0.82rem; font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 6px;
+        }
+
+        .deadline-notice {
+            margin-top: 16px; padding: 10px 14px;
+            background: rgba(212, 168, 67, 0.15);
+            border: 1px solid rgba(212, 168, 67, 0.3);
+            border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+            color: var(--warm-gold); position: relative; z-index: 1;
+        }
+
+        /* Deadline expired banner */
+        .deadline-expired-card {
+            background: rgba(192, 57, 43, 0.12);
+            border: 2px solid rgba(192, 57, 43, 0.4);
+            border-radius: 18px; padding: 30px 28px;
+            margin-bottom: 20px; text-align: center;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .deadline-expired-card .expired-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+        .deadline-expired-card h3 {
+            font-size: 1.1rem; font-weight: 700; color: var(--snow-white);
+            margin-bottom: 8px;
+        }
+
+        .deadline-expired-card p {
+            font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* Already submitted banner */
+        .already-submitted-card {
+            background: rgba(39, 174, 96, 0.12);
+            border: 2px solid rgba(39, 174, 96, 0.4);
+            border-radius: 18px; padding: 30px 28px;
+            margin-bottom: 20px; text-align: center;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .already-submitted-card .submitted-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+        .already-submitted-card h3 {
+            font-size: 1.1rem; font-weight: 700; color: var(--snow-white);
+            margin-bottom: 8px;
+        }
+
+        .already-submitted-card p {
+            font-size: 0.9rem; color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .already-submitted-card .resubmit-btn {
+            display: inline-block; margin-top: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--snow-white); padding: 8px 20px; border-radius: 8px;
+            font-family: 'Quicksand', sans-serif; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+
+        .already-submitted-card .resubmit-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+        /* Form cards */
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px); border-radius: 18px;
+            padding: 30px 28px; margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-card .required-notice { font-size: 0.78rem; color: var(--error-red); margin-bottom: 0; }
+
+        .question-label {
+            font-size: 0.95rem; font-weight: 700; color: var(--text-dark);
+            margin-bottom: 16px; line-height: 1.4;
+        }
+
+        .question-label .required { color: var(--error-red); margin-left: 3px; }
+
+        .field-error {
+            font-size: 0.78rem; color: var(--error-red);
+            margin-top: 8px; display: none; font-weight: 600;
+        }
+
+        .field-error.visible { display: block; }
+
+        .form-card.has-error {
+            border-color: var(--error-red);
+            box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.15), 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Radio */
+        .radio-group { display: flex; flex-direction: column; gap: 0; }
+
+        .radio-option {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px; border-radius: 12px; cursor: pointer;
+            transition: all 0.25s ease; border: 2px solid transparent; user-select: none;
+        }
+
+        .radio-option:hover { background: var(--ice-glow); border-color: var(--ice-light); }
+
+        .radio-option.selected {
+            background: linear-gradient(135deg, rgba(126, 200, 227, 0.12) 0%, rgba(160, 210, 240, 0.08) 100%);
+            border-color: var(--ice-mid);
+        }
+
+        .radio-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            border: 2px solid #b0bec5; display: flex;
+            align-items: center; justify-content: center;
+            flex-shrink: 0; transition: all 0.25s ease;
+        }
+
+        .radio-option.selected .radio-circle { border-color: var(--ice-mid); }
+
+        .radio-circle-inner {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--ice-mid); transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .radio-option.selected .radio-circle-inner { transform: scale(1); }
+
+        .radio-label { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); }
+
+        /* Conditional fields */
+        .conditional-fields { display: none; }
+        .conditional-fields.visible { display: block; }
+
+        /* Text inputs */
+        .text-input {
+            width: 100%; border: none; border-bottom: 2px solid #dde4ea;
+            padding: 12px 4px; font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem; font-weight: 500; color: var(--text-dark);
+            background: transparent; transition: border-color 0.3s ease; outline: none;
+        }
+
+        .text-input:focus { border-bottom-color: var(--ice-mid); }
+        .text-input::placeholder { color: #a0aec0; font-weight: 400; }
+
+        /* Guest list */
+        .guest-section { margin-bottom: 20px; }
+
+        .guest-section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .guest-section-title {
+            font-size: 0.82rem; font-weight: 700; color: var(--text-mid);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .add-guest-btn {
+            display: flex; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, var(--ice-mid), var(--crystal-purple));
+            color: white; border: none; padding: 6px 14px;
+            border-radius: 8px; font-family: 'Quicksand', sans-serif;
+            font-size: 0.78rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-guest-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(45, 106, 159, 0.3); }
+        .add-guest-btn:active { transform: translateY(0); }
+
+        .guest-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .guest-row {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--ice-glow); border-radius: 12px;
+            padding: 10px 14px; border: 1px solid rgba(126, 200, 227, 0.2);
+            animation: fadeInUp 0.3s ease-out;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .guest-row .guest-number {
+            font-size: 0.75rem; font-weight: 700; color: var(--ice-mid);
+            background: rgba(45, 106, 159, 0.1); border-radius: 50%;
+            width: 26px; height: 26px; display: flex;
+            align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .guest-row .guest-fields {
+            flex: 1; display: flex; gap: 10px; align-items: center;
+        }
+
+        .guest-row .guest-name-input {
+            flex: 1; border: none; border-bottom: 2px solid rgba(45, 106, 159, 0.2);
+            padding: 8px 4px; font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem; font-weight: 500; color: var(--text-dark);
+            background: transparent; outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .guest-row .guest-name-input:focus { border-bottom-color: var(--ice-mid); }
+        .guest-row .guest-name-input::placeholder { color: #a0aec0; font-weight: 400; }
+
+        .guest-row .guest-age-select {
+            width: 90px; border: none; border-bottom: 2px solid rgba(45, 106, 159, 0.2);
+            padding: 8px 4px; font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem; font-weight: 500; color: var(--text-dark);
+            background: transparent; outline: none; cursor: pointer;
+            transition: border-color 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233a5a7a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 4px center;
+            padding-right: 20px;
+        }
+
+        .guest-row .guest-age-select:focus { border-bottom-color: var(--ice-mid); }
+        .guest-row .guest-age-select.input-error { border-bottom-color: var(--error-red); }
+
+        .remove-guest-btn {
+            background: none; border: none; color: #c0392b;
+            font-size: 1.2rem; cursor: pointer; padding: 4px 6px;
+            border-radius: 6px; transition: all 0.2s ease;
+            line-height: 1; flex-shrink: 0; opacity: 0.5;
+        }
+
+        .remove-guest-btn:hover { opacity: 1; background: rgba(192, 57, 43, 0.08); }
+
+        .guest-section-hint {
+            font-size: 0.72rem; color: var(--text-mid);
+            margin-top: 8px; font-style: italic;
+        }
+
+        /* Textarea */
+        .textarea-input {
+            width: 100%; border: 2px solid #dde4ea; border-radius: 12px;
+            padding: 14px 16px; font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem; font-weight: 500; color: var(--text-dark);
+            background: var(--frost-white); transition: border-color 0.3s ease;
+            outline: none; resize: vertical; min-height: 80px;
+        }
+
+        .textarea-input:focus { border-color: var(--ice-mid); }
+        .textarea-input::placeholder { color: #a0aec0; font-weight: 400; }
+
+        /* Submit */
+        .submit-section {
+            display: flex; justify-content: space-between; align-items: center;
+            animation: fadeInUp 0.6s ease-out 0.6s both;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--ice-mid) 0%, var(--crystal-purple) 100%);
+            color: white; border: none; padding: 14px 40px; border-radius: 12px;
+            font-family: 'Quicksand', sans-serif; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(45, 106, 159, 0.35); letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(45, 106, 159, 0.45); }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .submit-btn .spinner {
+            display: none; width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px; vertical-align: middle;
+        }
+
+        .submit-btn.loading .spinner { display: inline-block; }
+        .submit-btn.loading .btn-text { opacity: 0.8; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .clear-link {
+            font-size: 0.85rem; font-weight: 600; color: var(--ice-pale);
+            text-decoration: none; cursor: pointer; transition: color 0.2s ease;
+            background: none; border: none; font-family: 'Quicksand', sans-serif;
+        }
+
+        .clear-link:hover { color: var(--snow-white); }
+
+        /* Share section */
+        .share-section {
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            padding: 20px 0 10px;
+            animation: fadeInUp 0.6s ease-out 0.7s both;
+        }
+
+        .share-section-label {
+            font-size: 0.78rem; font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .share-buttons {
+            display: flex; gap: 10px;
+        }
+
+        .share-btn {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 20px; border-radius: 10px;
+            font-family: 'Quicksand', sans-serif; font-size: 0.82rem; font-weight: 700;
+            cursor: pointer; transition: all 0.2s ease; border: none;
+            text-decoration: none;
+        }
+
+        .share-btn:hover { transform: translateY(-2px); }
+        .share-btn:active { transform: translateY(0); }
+
+        .share-btn.whatsapp {
+            background: var(--whatsapp-green); color: white;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+        }
+
+        .share-btn.copy-link {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--snow-white);
+        }
+
+        .share-btn.copy-link:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .copy-feedback {
+            font-size: 0.75rem; color: var(--success-green);
+            font-weight: 600; opacity: 0; transition: opacity 0.3s ease;
+        }
+
+        .copy-feedback.visible { opacity: 1; }
+
+        .footer {
+            text-align: center; padding: 20px;
+            font-size: 0.72rem; color: rgba(255, 255, 255, 0.4);
+            animation: fadeInUp 0.6s ease-out 0.8s both;
+        }
+
+        /* Overlays */
+        .overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 26, 46, 0.92); backdrop-filter: blur(10px);
+            z-index: 100; justify-content: center; align-items: center;
+        }
+
+        .overlay.active { display: flex; }
+
+        .overlay-content { text-align: center; padding: 40px; animation: successPop 0.5s ease-out; }
+
+        @keyframes successPop {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .overlay-icon { font-size: 4rem; margin-bottom: 20px; }
+
+        .overlay-content h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem; color: var(--snow-white);
+            margin-bottom: 12px; text-shadow: 0 2px 15px rgba(126, 200, 227, 0.4);
+        }
+
+        .overlay-content p {
+            font-size: 1rem; color: var(--ice-pale); font-weight: 500; line-height: 1.6;
+        }
+
+        .overlay-content .error-text { color: #e74c3c; }
+
+        .overlay-reminder {
+            margin-top: 16px; padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px; display: inline-block;
+        }
+
+        .overlay-reminder .reminder-line {
+            font-size: 0.88rem; color: var(--ice-pale); font-weight: 600;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 3px 0;
+        }
+
+        .overlay-close-btn {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white; padding: 10px 28px; border-radius: 10px;
+            font-family: 'Quicksand', sans-serif; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+
+        .overlay-close-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+        /* Hidden state for form */
+        .form-hidden { display: none; }
+
+        @media (max-width: 480px) {
+            .container { padding: 16px 12px 30px; }
+            .banner { padding: 30px 20px 28px; }
+            .banner h1 { font-size: 1.7rem; }
+            .form-card { padding: 24px 20px; }
+            .guest-row .guest-fields { flex-direction: column; gap: 6px; }
+            .guest-row .guest-age-select { width: 100%; }
+            .share-buttons { flex-direction: column; width: 100%; padding: 0 20px; }
+            .share-btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora"></div>
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- Overlays -->
+    <div class="overlay" id="successOverlay">
+        <div class="overlay-content">
+            <div class="overlay-icon">❄️ ✨</div>
+            <h2>Presença Confirmada!</h2>
+            <p>Obrigado! Nos vemos na festa de [NOME_DA_CRIANCA]! ⛄</p>
+            <div class="overlay-reminder">
+                <div class="reminder-line">📅 [DATA_EXTENSO], às [HORARIO]</div>
+                <div class="reminder-line">📍 [NOME_DO_LOCAL] - [COMPLEMENTO_LOCAL]</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="declineOverlay">
+        <div class="overlay-content">
+            <div class="overlay-icon">⛄</div>
+            <h2>Que pena!</h2>
+            <p>Sentiremos sua falta. Obrigado por responder!</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="errorOverlay">
+        <div class="overlay-content">
+            <div class="overlay-icon">⚠️</div>
+            <h2>Ops!</h2>
+            <p class="error-text">Ocorreu um erro ao enviar sua resposta.<br>Por favor, tente novamente.</p>
+            <button class="overlay-close-btn" onclick="closeOverlay('errorOverlay')">Fechar</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Banner -->
+        <div class="banner">
+            <span class="banner-snowflake-deco">❄</span>
+            <span class="banner-snowflake-deco">❄</span>
+            <span class="banner-snowflake-deco">✦</span>
+
+            <div class="banner-tag">❄ Tema Frozen ❄</div>
+            <h1>[NOME_DA_CRIANCA]</h1>
+            <div class="age">faz [IDADE] Anos</div>
+            <p class="invite-text">Venha comemorar comigo! ⛄❄️</p>
+
+            <div class="event-details">
+                <div class="event-detail-row">
+                    <span class="icon">📅</span>
+                    <div>
+                        <span class="detail-text">[DATA_EXTENSO], às [HORARIO]</span>
+                    </div>
+                </div>
+                <div class="event-detail-row">
+                    <span class="icon">📍</span>
+                    <div>
+                        <span class="detail-text">[NOME_DO_LOCAL] - [COMPLEMENTO_LOCAL]</span><br>
+                        <span class="detail-sub">[ENDERECO] - [BAIRRO_CIDADE_UF]</span>
+                        <div style="margin-top: 5px;">
+                            <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=[GOOGLE_MAPS_QUERY]" target="_blank" rel="noopener">
+                                📍 Abrir no Google Maps
+                            </a>
+                        </div>
+                        <div class="parking-notice">🅿️ Estacionamento no local é pago</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deadline-notice">
+                ⏰ Confirme sua presença até [DATA_LIMITE]
+            </div>
+        </div>
+
+        <!-- Deadline expired message (hidden by default) -->
+        <div class="deadline-expired-card form-hidden" id="deadlineExpired">
+            <div class="expired-icon">⏰</div>
+            <h3>Prazo de confirmação encerrado</h3>
+            <p>O prazo para confirmar presença era até [DATA_LIMITE].<br>Entre em contato diretamente com os pais de [NOME_DA_CRIANCA] para mais informações.</p>
+        </div>
+
+        <!-- Already submitted message (hidden by default) -->
+        <div class="already-submitted-card form-hidden" id="alreadySubmitted">
+            <div class="submitted-icon">✅</div>
+            <h3>Você já confirmou sua presença!</h3>
+            <p>Sua resposta já foi registrada.<br>Nos vemos na festa de [NOME_DA_CRIANCA]! ❄️</p>
+            <button class="resubmit-btn" onclick="allowResubmit()">Enviar outra resposta</button>
+        </div>
+
+        <!-- Form -->
+        <form id="rsvpForm" onsubmit="return false;">
+
+            <div class="form-card">
+                <p class="required-notice">* Indica uma pergunta obrigatória</p>
+            </div>
+
+            <!-- Q1: Attendance -->
+            <div class="form-card" id="card-attendance">
+                <div class="question-label">
+                    Você pode participar? <span class="required">*</span>
+                </div>
+                <div class="radio-group">
+                    <div class="radio-option" onclick="selectAttendance('Participarei', this)">
+                        <div class="radio-circle"><div class="radio-circle-inner"></div></div>
+                        <span class="radio-label">Participarei ❄️</span>
+                    </div>
+                    <div class="radio-option" onclick="selectAttendance('Não participarei', this)">
+                        <div class="radio-circle"><div class="radio-circle-inner"></div></div>
+                        <span class="radio-label">Não participarei</span>
+                    </div>
+                </div>
+                <div class="field-error" id="error-attendance">Por favor, selecione uma opção.</div>
+            </div>
+
+            <!-- Decline: ask name -->
+            <div class="conditional-fields" id="declineFields">
+                <div class="form-card" id="card-decline-name">
+                    <div class="question-label">
+                        Seu nome <span class="required">*</span>
+                    </div>
+                    <input type="text" class="text-input" id="inputDeclineName" placeholder="Sua resposta">
+                    <div class="field-error" id="error-decline-name">Por favor, informe seu nome.</div>
+                </div>
+            </div>
+
+            <!-- Attend: guest list + dietary -->
+            <div class="conditional-fields" id="attendFields">
+
+                <div class="form-card" id="card-guests">
+                    <div class="question-label">
+                        Convidados <span class="required">*</span>
+                    </div>
+
+                    <!-- Adults -->
+                    <div class="guest-section">
+                        <div class="guest-section-header">
+                            <span class="guest-section-title">🧑 Adultos</span>
+                            <button type="button" class="add-guest-btn" onclick="addGuest('adults')">+ Adicionar</button>
+                        </div>
+                        <div class="guest-list" id="adultsList"></div>
+                    </div>
+
+                    <!-- Children -->
+                    <div class="guest-section" style="margin-bottom: 0;">
+                        <div class="guest-section-header">
+                            <span class="guest-section-title">👧 Crianças</span>
+                            <button type="button" class="add-guest-btn" onclick="addGuest('children')">+ Adicionar</button>
+                        </div>
+                        <div class="guest-list" id="childrenList"></div>
+                        <p class="guest-section-hint">A idade da criança é obrigatória.</p>
+                    </div>
+
+                    <div class="field-error" id="error-guests">Adicione ao menos 1 convidado com nome preenchido.</div>
+                </div>
+
+                <div class="form-card">
+                    <div class="question-label">
+                        Alguma restrição alimentar?
+                    </div>
+                    <textarea class="textarea-input" id="inputRestricao" placeholder="Exemplo: alergia a amendoim, intolerância a lactose..."></textarea>
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-section">
+                <button type="button" class="submit-btn" id="submitBtn" onclick="submitForm()">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Enviar</span>
+                </button>
+                <button type="button" class="clear-link" onclick="clearForm()">Limpar formulário</button>
+            </div>
+
+        </form>
+
+        <!-- Share section -->
+        <div class="share-section">
+            <span class="share-section-label">Compartilhar convite</span>
+            <div class="share-buttons">
+                <a class="share-btn whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener">
+                    💬 WhatsApp
+                </a>
+                <button class="share-btn copy-link" onclick="copyLink()">
+                    🔗 Copiar link
+                </button>
+            </div>
+            <span class="copy-feedback" id="copyFeedback">Link copiado!</span>
+        </div>
+
+        <div class="footer">
+            Confirmação de Presença - Festa de [NOME_DA_CRIANCA] ❄️
+        </div>
+
+    </div>
+
+    <script>
+        // =====================================================
+        // CONFIGURAÇÃO
+        // =====================================================
+        const SCRIPT_URL = 'COLE_A_URL_DO_SEU_GOOGLE_APPS_SCRIPT_AQUI';
+        const FORM_URL = window.location.href;
+        const DEADLINE = new Date('[AAAA-MM-DD_LIMITE]T00:00:00-03:00'); // [DATA_LIMITE] 23:59:59
+        const STORAGE_KEY = 'party_rsvp_submitted';
+        // =====================================================
+
+        let selectedAttendance = null;
+        let adultCounter = 0;
+        let childCounter = 0;
+
+        // =====================================================
+        // INIT
+        // =====================================================
+        function init() {
+            createSnowflakes();
+            setupWhatsAppLink();
+            checkDeadline();
+            checkAlreadySubmitted();
+        }
+
+        function checkDeadline() {
+            const now = new Date();
+            if (now >= DEADLINE) {
+                document.getElementById('rsvpForm').classList.add('form-hidden');
+                document.querySelector('.submit-section').classList.add('form-hidden');
+                document.getElementById('deadlineExpired').classList.remove('form-hidden');
+            }
+        }
+
+        function checkAlreadySubmitted() {
+            try {
+                if (localStorage.getItem(STORAGE_KEY)) {
+                    document.getElementById('rsvpForm').classList.add('form-hidden');
+                    document.querySelector('.submit-section').classList.add('form-hidden');
+                    document.getElementById('alreadySubmitted').classList.remove('form-hidden');
+                }
+            } catch (e) {
+                // localStorage indisponível, seguir normalmente
+            }
+        }
+
+        function allowResubmit() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            document.getElementById('alreadySubmitted').classList.add('form-hidden');
+            document.getElementById('rsvpForm').classList.remove('form-hidden');
+            document.querySelector('.submit-section').classList.remove('form-hidden');
+        }
+
+        function markAsSubmitted() {
+            try { localStorage.setItem(STORAGE_KEY, new Date().toISOString()); } catch (e) {}
+        }
+
+        // =====================================================
+        // SNOWFLAKES
+        // =====================================================
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const flakes = ['❄', '❅', '❆', '✦', '✧', '•'];
+            for (let i = 0; i < 35; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (Math.random() * 1.2 + 0.4) + 'rem';
+                flake.style.opacity = Math.random() * 0.6 + 0.2;
+                flake.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                flake.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        // =====================================================
+        // SHARE
+        // =====================================================
+        function setupWhatsAppLink() {
+            const text = encodeURIComponent(
+                '❄️ Festa de [NOME_DA_CRIANCA] - [IDADE] Anos! ❄️\n\n' +
+                '📅 [DATA_EXTENSO], às [HORARIO]\n' +
+                '📍 [NOME_DO_LOCAL] - [COMPLEMENTO_LOCAL]\n\n' +
+                'Confirme sua presença:\n' + FORM_URL
+            );
+            document.getElementById('whatsappBtn').href = 'https://wa.me/?text=' + text;
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(FORM_URL).then(() => {
+                const fb = document.getElementById('copyFeedback');
+                fb.classList.add('visible');
+                setTimeout(() => fb.classList.remove('visible'), 2000);
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = FORM_URL;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                const fb = document.getElementById('copyFeedback');
+                fb.classList.add('visible');
+                setTimeout(() => fb.classList.remove('visible'), 2000);
+            });
+        }
+
+        // =====================================================
+        // ATTENDANCE
+        // =====================================================
+        function selectAttendance(value, el) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAttendance = value;
+            clearError('card-attendance', 'error-attendance');
+
+            const attendFields = document.getElementById('attendFields');
+            const declineFields = document.getElementById('declineFields');
+
+            if (value === 'Participarei') {
+                attendFields.classList.add('visible');
+                declineFields.classList.remove('visible');
+                if (document.getElementById('adultsList').children.length === 0) {
+                    addGuest('adults');
+                }
+            } else {
+                attendFields.classList.remove('visible');
+                declineFields.classList.add('visible');
+                document.getElementById('inputDeclineName').focus();
+            }
+        }
+
+        // =====================================================
+        // GUEST MANAGEMENT
+        // =====================================================
+        function buildAgeOptions() {
+            let html = '<option value="" disabled selected>Idade</option>';
+            for (let i = 0; i <= 17; i++) {
+                const label = i === 0 ? 'Menos de 1' : i === 1 ? '1 ano' : i + ' anos';
+                html += `<option value="${i}">${label}</option>`;
+            }
+            return html;
+        }
+
+        function addGuest(type) {
+            const isChild = type === 'children';
+            const list = document.getElementById(isChild ? 'childrenList' : 'adultsList');
+            const counter = isChild ? ++childCounter : ++adultCounter;
+            const id = `${type}-${counter}`;
+            const num = list.children.length + 1;
+
+            const row = document.createElement('div');
+            row.className = 'guest-row';
+            row.id = id;
+
+            row.innerHTML = `
+                <span class="guest-number">${num}</span>
+                <div class="guest-fields">
+                    <input type="text" class="guest-name-input" placeholder="Nome" data-type="${type}">
+                    ${isChild ? `<select class="guest-age-select" data-type="child-age">${buildAgeOptions()}</select>` : ''}
+                </div>
+                <button type="button" class="remove-guest-btn" onclick="removeGuest('${id}', '${type}')" title="Remover">✕</button>
+            `;
+
+            list.appendChild(row);
+            row.querySelector('.guest-name-input').focus();
+        }
+
+        function removeGuest(id, type) {
+            const list = document.getElementById(type === 'children' ? 'childrenList' : 'adultsList');
+            const el = document.getElementById(id);
+            if (el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(20px)';
+                setTimeout(() => {
+                    el.remove();
+                    renumberGuests(list);
+                }, 200);
+            }
+        }
+
+        function renumberGuests(list) {
+            Array.from(list.children).forEach((row, index) => {
+                row.querySelector('.guest-number').textContent = index + 1;
+            });
+        }
+
+        function collectGuests() {
+            const adults = [];
+            const children = [];
+
+            document.querySelectorAll('#adultsList .guest-row').forEach(row => {
+                const name = row.querySelector('.guest-name-input').value.trim();
+                if (name) adults.push({ nome: name });
+            });
+
+            document.querySelectorAll('#childrenList .guest-row').forEach(row => {
+                const name = row.querySelector('.guest-name-input').value.trim();
+                const ageSelect = row.querySelector('.guest-age-select');
+                const age = ageSelect ? ageSelect.value : '';
+                if (name) children.push({ nome: name, idade: age });
+            });
+
+            return { adults, children };
+        }
+
+        // =====================================================
+        // VALIDATION
+        // =====================================================
+        function showError(cardId, errorId, msg) {
+            document.getElementById(cardId).classList.add('has-error');
+            const errorEl = document.getElementById(errorId);
+            if (msg) errorEl.textContent = msg;
+            errorEl.classList.add('visible');
+        }
+
+        function clearError(cardId, errorId) {
+            document.getElementById(cardId).classList.remove('has-error');
+            document.getElementById(errorId).classList.remove('visible');
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll('.form-card').forEach(c => c.classList.remove('has-error'));
+            document.querySelectorAll('.field-error').forEach(e => e.classList.remove('visible'));
+            document.querySelectorAll('.guest-age-select').forEach(s => s.classList.remove('input-error'));
+        }
+
+        // =====================================================
+        // OVERLAYS
+        // =====================================================
+        function showOverlay(id) { document.getElementById(id).classList.add('active'); }
+        function closeOverlay(id) { document.getElementById(id).classList.remove('active'); }
+
+        // =====================================================
+        // GROUP ID
+        // =====================================================
+        function generateGroupId() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let id = '';
+            for (let i = 0; i < 6; i++) {
+                id += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return id;
+        }
+
+        // =====================================================
+        // SUBMIT
+        // =====================================================
+        async function submitForm() {
+            clearAllErrors();
+            let valid = true;
+
+            if (!selectedAttendance) {
+                showError('card-attendance', 'error-attendance');
+                valid = false;
+            }
+
+            let payload = {};
+            const grupoId = generateGroupId();
+
+            if (selectedAttendance === 'Não participarei') {
+                const declineName = document.getElementById('inputDeclineName').value.trim();
+                if (!declineName) {
+                    showError('card-decline-name', 'error-decline-name');
+                    valid = false;
+                }
+                payload = {
+                    participacao: 'Não participarei',
+                    grupoId: grupoId,
+                    nomeRecusa: declineName,
+                    adultos: [],
+                    criancas: [],
+                    restricao: ''
+                };
+            }
+
+            if (selectedAttendance === 'Participarei') {
+                const { adults, children } = collectGuests();
+
+                if (adults.length === 0 && children.length === 0) {
+                    showError('card-guests', 'error-guests', 'Adicione ao menos 1 convidado com nome preenchido.');
+                    valid = false;
+                }
+
+                let childAgesMissing = false;
+                document.querySelectorAll('#childrenList .guest-row').forEach(row => {
+                    const name = row.querySelector('.guest-name-input').value.trim();
+                    const ageSelect = row.querySelector('.guest-age-select');
+                    if (name && ageSelect && !ageSelect.value) {
+                        ageSelect.classList.add('input-error');
+                        childAgesMissing = true;
+                    }
+                });
+
+                if (childAgesMissing) {
+                    showError('card-guests', 'error-guests', 'Informe a idade de todas as crianças.');
+                    valid = false;
+                }
+
+                payload = {
+                    participacao: 'Participarei',
+                    grupoId: grupoId,
+                    nomeRecusa: '',
+                    adultos: adults,
+                    criancas: children,
+                    restricao: document.getElementById('inputRestricao').value.trim()
+                };
+            }
+
+            if (!valid) {
+                const firstError = document.querySelector('.form-card.has-error');
+                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.classList.add('loading');
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                markAsSubmitted();
+
+                if (selectedAttendance === 'Participarei') {
+                    showOverlay('successOverlay');
+                } else {
+                    showOverlay('declineOverlay');
+                }
+
+                setTimeout(() => {
+                    closeOverlay('successOverlay');
+                    closeOverlay('declineOverlay');
+                }, 5000);
+
+                clearForm();
+
+            } catch (error) {
+                console.error('Erro ao enviar:', error);
+                showOverlay('errorOverlay');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+            }
+        }
+
+        // =====================================================
+        // CLEAR
+        // =====================================================
+        function clearForm() {
+            selectedAttendance = null;
+            document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('inputDeclineName').value = '';
+            document.getElementById('adultsList').innerHTML = '';
+            document.getElementById('childrenList').innerHTML = '';
+            document.getElementById('inputRestricao').value = '';
+            document.getElementById('attendFields').classList.remove('visible');
+            document.getElementById('declineFields').classList.remove('visible');
+            adultCounter = 0;
+            childCounter = 0;
+            clearAllErrors();
+        }
+
+        // Init
+        init();
+    </script>
+
+</body>
+</html>
